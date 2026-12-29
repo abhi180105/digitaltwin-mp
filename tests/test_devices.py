@@ -47,12 +47,12 @@ class TestDeviceCreation:
             )
 
     def test_invalid_status(self):
-        with pytest.raises(ValueError, match="Invalid status"):
+        with pytest.raises(ValueError, match="Invalid security_state"):
             Device(
                 device_id="X-01", name="X", device_type="Endpoint",
                 ip_address="0.0.0.0", mac_address="00:00:00:00:00:00",
                 location="X", department="X", vlan="X",
-                status="COMPROMISED",
+                status="INVALID_STATUS",
             )
 
     def test_risk_score_out_of_range(self):

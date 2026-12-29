@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0B1020;
+  --color-sidebar: #0D1424;
+  --color-topbar: #10192B;
+  --color-panel: #141F32;
+  --color-panel-secondary: #19263B;
+  --color-panel-elevated: #1E2D43;
+  --color-border: #29384D;
+  --color-border-subtle: #29384D;
+  --color-input: #29384D;
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #A1AEC0;
+  --color-text-muted: #748399;
+  --color-primary-blue: #4F8CFF;
+  --color-success-green: #22C55E;
+  --color-warning-amber: #F59E0B;
+  --color-orange: #F97316;
+  --color-critical-red: #EF4444;
+  --color-cyan: #38BDF8;
+
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #29384D transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #29384D;
+    border-radius: 3px;
+  }
+}
+
+.react-flow {
+  background-color: #0B1020;
+}
+
+.react-flow__background {
+  background-color: #0B1020;
+}
+
+.react-flow__minimap {
+  background-color: #141F32;
+  border: 1px solid #29384D;
+  border-radius: 8px;
+}
+
+.react-flow__controls {
+  background-color: #141F32;
+  border: 1px solid #29384D;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.react-flow__controls-button {
+  background-color: #141F32;
+  border-bottom: 1px solid #29384D;
+  color: #F1F5F9;
+  fill: #F1F5F9;
+}
+
+.react-flow__controls-button:hover {
+  background-color: #1E2D43;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #0f172a;
+  }
+}

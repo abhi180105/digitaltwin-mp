@@ -16,6 +16,7 @@ from typing import Any, Optional
 import networkx as nx
 
 from digital_twin.devices import Device
+from digital_twin.topology_100_data import DEVICES_100, EDGES_100
 
 logger = logging.getLogger(__name__)
 
@@ -480,6 +481,36 @@ def create_campus_topology() -> CampusTopology:
 
     logger.info(
         "Campus topology created: %d devices, %d connections.",
+        topo.device_count(),
+        topo.edge_count(),
+    )
+    return topo
+
+
+def create_campus_topology_100() -> CampusTopology:
+    """
+    Build and return the full 100-device educational campus topology.
+    Uses the generated topology_100_data module.
+    """
+    topo = CampusTopology()
+
+    for dev_data in DEVICES_100:
+        device = Device(**dev_data)
+        topo.add_device(device)
+
+    # Filter edges to only include those where both devices exist
+    device_ids = {d['device_id'] for d in DEVICES_100}
+    valid_edges = [
+        (src, dst, attrs)
+        for src, dst, attrs in EDGES_100
+        if src in device_ids and dst in device_ids
+    ]
+
+    for src, dst, attrs in valid_edges:
+        topo.connect_devices(src, dst, **attrs)
+
+    logger.info(
+        "Campus topology (100) created: %d devices, %d connections.",
         topo.device_count(),
         topo.edge_count(),
     )

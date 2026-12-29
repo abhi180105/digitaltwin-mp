@@ -51,3 +51,7 @@ desktop.ini
 dist/
 build/
 *.egg-info/
+
+# Node
+node_modules/
+dist/
